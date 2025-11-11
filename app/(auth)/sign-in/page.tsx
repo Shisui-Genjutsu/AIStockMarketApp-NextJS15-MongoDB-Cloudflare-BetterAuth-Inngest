@@ -1,10 +1,10 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
-import { Button } from '@/components/ui/button';
-import InputField from '@/components/forms/InputField';
-import FooterLink from '@/components/forms/FooterLink';
-import { signInWithEmail, signUpWithEmail } from "@/lib/actions/auth.actions";
+// import { Button } from '@/components/ui/button';
+// import InputField from '@/components/forms/InputField';
+// import FooterLink from '@/components/forms/FooterLink';
+// import { signInWithEmail, signUpWithEmail } from "@/lib/actions/auth.actions";
 import { toast } from "sonner";
 import { signInEmail } from "better-auth/api";
 import { useRouter } from "next/navigation";
@@ -25,8 +25,9 @@ const SignIn = () => {
 
     const onSubmit = async (data: SignInFormData) => {
         try {
-            const result = await signInWithEmail(data);
-            if (result.success) router.push('/');
+            // const result = await signInWithEmail(data);
+
+            // if (result.success) router.push('/');
         } catch (e) {
             console.error(e);
             toast.error('Sign in failed', {
@@ -40,7 +41,7 @@ const SignIn = () => {
             <h1 className="form-title">Welcome back</h1>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                <InputField
+                {/* <InputField
                     name="email"
                     label="Email"
                     placeholder="contact@jsmastery.com"
@@ -63,7 +64,7 @@ const SignIn = () => {
                     {isSubmitting ? 'Signing In' : 'Sign In'}
                 </Button>
 
-                <FooterLink text="Don't have an account?" linkText="Create an account" href="/sign-up" />
+                <FooterLink text="Don't have an account?" linkText="Create an account" href="/sign-up" /> */}
             </form>
         </>
     );
