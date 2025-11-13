@@ -13,14 +13,27 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import NavItems from "@/components/NavItems";
-// import {signOut} from "@/lib/actions/auth.actions";
+import { signOut } from "@/lib/actions/auth.actions";
+import { useTransition } from "react";
 
-const UserDropdown = ({ user, initialStocks }: { user: User, initialStocks: StockWithWatchlistStatus[] }) => {
+const UserDropdown = ({ user, initialStocks }: { user: User | null, initialStocks: StockWithWatchlistStatus[] }) => {
+    if (!user) return null;
+
     const router = useRouter();
+    const [isPending, startTransition] = useTransition();
 
     const handleSignOut = async () => {
-        // await signOut();
-        router.push("/sign-in");
+        startTransition(async () => {
+            const response = await signOut();
+
+            if (response?.success === false) {
+                console.error(response.error);
+                return;
+            }
+
+            router.replace("/sign-in");
+            router.refresh();
+        });
     }
 
     return (
@@ -58,9 +71,9 @@ const UserDropdown = ({ user, initialStocks }: { user: User, initialStocks: Stoc
                     </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-gray-600" />
-                <DropdownMenuItem onClick={handleSignOut} className="text-gray-100 text-md font-medium focus:bg-transparent focus:text-yellow-500 transition-colors cursor-pointer">
+                <DropdownMenuItem onClick={handleSignOut} className="text-gray-100 text-md font-medium focus:bg-transparent focus:text-yellow-500 transition-colors cursor-pointer" disabled={isPending}>
                     <LogOut className="h-4 w-4 mr-2 hidden sm:block" />
-                    Logout
+                    {isPending ? "Logging out..." : "Logout"}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="hidden sm:block bg-gray-600" />
                 <nav className="sm:hidden">
