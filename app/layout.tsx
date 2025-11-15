@@ -14,8 +14,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "POLE",
+  title: "Ticker - AI Real-Time Stock Market App",
   description: "Track real time stock prices, alerts, and market insights",
+  icons: {
+    icon: [
+      { url: "/assets/images/ticker-logo.png", sizes: "any" },
+      { url: "/assets/images/ticker-logo.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/assets/images/ticker-logo.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/assets/images/ticker-logo.png",
+  },
 };
 
 export default function RootLayout({
