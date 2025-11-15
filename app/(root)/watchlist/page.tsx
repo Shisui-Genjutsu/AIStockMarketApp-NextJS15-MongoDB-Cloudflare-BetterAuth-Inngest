@@ -3,6 +3,9 @@ import WatchlistTable from "@/components/WatchlistTable";
 import SearchCommand from "@/components/SearchCommand";
 import Link from "next/link";
 
+// Force dynamic rendering since we use headers() for authentication
+export const dynamic = 'force-dynamic';
+
 export default async function WatchlistPage() {
   const watchlist = await getWatchlistWithData();
 

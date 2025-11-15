@@ -17,6 +17,9 @@ import { redirect } from "next/navigation";
 const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';
 const FINNHUB_API_KEY = process.env.FINNHUB_API_KEY ?? process.env.NEXT_PUBLIC_FINNHUB_API_KEY ?? '';
 
+// Force dynamic rendering since we use headers() for authentication and searchParams
+export const dynamic = 'force-dynamic';
+
 export default async function StockDetails({ params, searchParams }: StockDetailsPageProps) {
   const { symbol } = await params;
   const searchParamsObj = await searchParams;

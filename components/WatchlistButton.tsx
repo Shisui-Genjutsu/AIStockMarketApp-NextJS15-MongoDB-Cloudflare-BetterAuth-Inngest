@@ -2,7 +2,7 @@
 import React, { useMemo, useState, useTransition } from "react";
 import { addToWatchlist, removeFromWatchlist } from "@/lib/actions/watchlist.actions";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useToast } from "@/hooks/use-toast";
 
 const WatchlistButton = ({
   symbol,
@@ -15,6 +15,7 @@ const WatchlistButton = ({
   const [added, setAdded] = useState<boolean>(!!isInWatchlist);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const { toast } = useToast();
 
   const label = useMemo(() => {
     if (type === "icon") return added ? "" : "";
@@ -33,31 +34,49 @@ const WatchlistButton = ({
         if (next) {
           const result = await addToWatchlist(symbol, company);
           if (result.success) {
-            toast.success(`${symbol} added to watchlist`);
+            toast({
+              title: "Added to watchlist",
+              description: `${symbol} has been added to your watchlist.`,
+            });
             router.refresh();
           } else {
             // Revert on error
             setAdded(!next);
             onWatchlistChange?.(symbol, !next);
-            toast.error(result.error || "Failed to add to watchlist");
+            toast({
+              title: "Failed to add to watchlist",
+              description: result.error || "An error occurred while adding to watchlist.",
+              variant: "destructive",
+            });
           }
         } else {
           const result = await removeFromWatchlist(symbol);
           if (result.success) {
-            toast.success(`${symbol} removed from watchlist`);
+            toast({
+              title: "Removed from watchlist",
+              description: `${symbol} has been removed from your watchlist.`,
+            });
             router.refresh();
           } else {
             // Revert on error
             setAdded(!next);
             onWatchlistChange?.(symbol, !next);
-            toast.error(result.error || "Failed to remove from watchlist");
+            toast({
+              title: "Failed to remove from watchlist",
+              description: result.error || "An error occurred while removing from watchlist.",
+              variant: "destructive",
+            });
           }
         }
       } catch (error) {
         // Revert on error
         setAdded(!next);
         onWatchlistChange?.(symbol, !next);
-        toast.error("An error occurred");
+        toast({
+          title: "An error occurred",
+          description: "Please try again later.",
+          variant: "destructive",
+        });
       }
     });
   };

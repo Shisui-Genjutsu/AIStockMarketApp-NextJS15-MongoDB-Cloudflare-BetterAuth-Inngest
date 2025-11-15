@@ -9,10 +9,11 @@ import {CountrySelectField} from "@/components/forms/CountrySelectField";
 import FooterLink from "@/components/forms/FooterLink";
 import {signUpWithEmail} from "@/lib/actions/auth.actions";
 import {useRouter} from "next/navigation";
-import {toast} from "sonner";
+import {useToast} from "@/hooks/use-toast";
 
 const SignUp = () => {
     const router = useRouter()
+    const { toast } = useToast()
     const {
         register,
         handleSubmit,
@@ -34,11 +35,28 @@ const SignUp = () => {
     const onSubmit = async (data: SignUpFormData) => {
         try {
             const result = await signUpWithEmail(data);
-            if(result.success) router.push('/');
+            if(result.success) {
+                // Show success message
+                toast({
+                    title: "Account created successfully!",
+                    description: "Redirecting to homepage...",
+                });
+                // Use full page reload to ensure session is properly loaded
+                window.location.href = '/';
+            } else {
+                // Show detailed error message from the server
+                toast({
+                    title: "Sign up failed",
+                    description: result.error || 'Failed to create an account. Please try again.',
+                    variant: "destructive",
+                });
+            }
         } catch (e) {
             console.error(e);
-            toast.error('Sign up failed', {
-                description: e instanceof Error ? e.message : 'Failed to create an account.'
+            toast({
+                title: "Sign up failed",
+                description: e instanceof Error ? e.message : 'An unexpected error occurred. Please try again.',
+                variant: "destructive",
             })
         }
     }

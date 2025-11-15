@@ -18,6 +18,9 @@
 	"observability": {
 		"enabled": true
 	},
+	"vars": {
+		
+	},
 	"kv_namespaces": [
 		{
 			"binding": "tickerKv",

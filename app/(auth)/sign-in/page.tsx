@@ -4,13 +4,13 @@ import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import InputField from '@/components/forms/InputField';
 import FooterLink from '@/components/forms/FooterLink';
-import { signInWithEmail, signUpWithEmail } from "@/lib/actions/auth.actions";
-import { toast } from "sonner";
-import { signInEmail } from "better-auth/api";
+import { signInWithEmail } from "@/lib/actions/auth.actions";
+import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 
 const SignIn = () => {
     const router = useRouter()
+    const { toast } = useToast()
     const {
         register,
         handleSubmit,
@@ -27,11 +27,28 @@ const SignIn = () => {
         try {
             const result = await signInWithEmail(data);
 
-            if (result.success) router.push('/');
+            if (result.success) {
+                // Show success message
+                toast({
+                    title: "Signed in successfully!",
+                    description: "Redirecting to homepage...",
+                });
+                // Use full page reload to ensure session is properly loaded
+                window.location.href = '/';
+            } else {
+                // Show detailed error message from the server
+                toast({
+                    title: "Sign in failed",
+                    description: result.error || 'Failed to sign in. Please try again.',
+                    variant: "destructive",
+                });
+            }
         } catch (e) {
             console.error(e);
-            toast.error('Sign in failed', {
-                description: e instanceof Error ? e.message : 'Failed to sign in.'
+            toast({
+                title: "Sign in failed",
+                description: e instanceof Error ? e.message : 'An unexpected error occurred. Please try again.',
+                variant: "destructive",
             })
         }
     }
