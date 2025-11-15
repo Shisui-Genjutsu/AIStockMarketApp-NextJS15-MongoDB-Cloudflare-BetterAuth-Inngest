@@ -1,7 +1,7 @@
 export const NAV_ITEMS = [
     { href: '/', label: 'Dashboard' },
     { href: '/search', label: 'Search' },
-    // { href: '/watchlist', label: 'Watchlist' },
+    { href: '/watchlist', label: 'Watchlist' },
 ];
 
 // Sign-up form select options
@@ -41,6 +41,7 @@ export const MARKET_OVERVIEW_WIDGET_CONFIG = {
     colorTheme: 'dark', // dark mode
     dateRange: '12M', // last 12 months
     locale: 'en', // language
+    // symbolUrl will be set dynamically in useTradingViewWidget hook
     largeChartUrl: '', // link to a large chart if needed
     isTransparent: true, // makes background transparent
     showFloatingTooltip: true, // show tooltip on hover
@@ -102,7 +103,7 @@ export const HEATMAP_WIDGET_CONFIG = {
     grouping: 'sector',
     isTransparent: true,
     locale: 'en',
-    symbolUrl: '',
+    // symbolUrl will be set dynamically in useTradingViewWidget hook
     colorTheme: 'dark',
     exchanges: [],
     hasTopBar: false,
@@ -134,6 +135,7 @@ export const MARKET_DATA_WIDGET_CONFIG = {
     colorTheme: 'dark',
     isTransparent: false,
     backgroundColor: '#0F0F0F',
+    // symbolUrl will be set dynamically in useTradingViewWidget hook
     symbolsGroups: [
         {
             name: 'Financial',
