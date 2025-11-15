@@ -403,8 +403,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Bhaskar Guthula**
 
-- Portfolio: [https://ai-trading-app.bhaskarg.workers.dev/](https://ai-trading-app.bhaskarg.workers.dev/)
-- GitHub: [@bhaskarg](https://github.com/bhaskarg)
+- Portfolio: [https://bhaskar.guthula.cc](https://bhaskar.guthula.cc)
+- GitHub: [@BhaskarGuthula](https://github.com/Shisui-Genjutsu)
 
 ## 🙏 Acknowledgments
 

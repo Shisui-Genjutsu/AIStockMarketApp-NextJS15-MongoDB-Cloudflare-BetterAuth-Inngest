@@ -18,20 +18,17 @@
 	"observability": {
 		"enabled": true
 	},
-	"vars": {
-		
-	},
 	"kv_namespaces": [
 		{
 			"binding": "tickerKv",
-			"id": ""
+			"id": "aabf73fe74c04a5397bd0cf168098c79"
 		}
 	],
 	"d1_databases": [
 		{
 			"binding": "tickerD1",
 			"database_name": "ticker_d1",
-			"database_id": ""
+			"database_id": "0cf7fdf5-46d5-498a-9731-ab94ea845ec6"
 		}
 	],
 	"r2_buckets": [
